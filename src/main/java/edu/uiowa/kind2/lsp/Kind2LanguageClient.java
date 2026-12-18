@@ -14,9 +14,12 @@ interface Kind2LanguageClient extends LanguageClient {
    * ask the client to update its list of components for a file.
    *
    * @param uri uri of the file to update components for
+   * @param version the client's version of the document that was parsed
+   *        (protocol version 2), or null if unknown, as when it was closed.
+   *        Lets the client tell whether the components match its text.
    */
   @JsonNotification("kind2/updateComponents")
-  void updateComponents(String uri);
+  void updateComponents(String uri, Integer version);
 
   /**
    * @return the default path to {@code kind2} executable
